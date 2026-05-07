@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مننا ❤️ حبيبتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red-deep: #8B0000;
+    --red-mid: #C0152A;
+    --red-bright: #E8203A;
+    --red-rose: #FF4060;
+    --red-blush: #FFB3BE;
+    --red-pale: #FFF0F2;
+    --gold: #D4AF37;
+    --gold-light: #F5E6A3;
+    --cream: #FFF8F0;
+    --dark: #1A0508;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Amiri', serif;
+    background: var(--dark);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ===== CUSTOM CURSOR ===== */
+  #cursor {
+    position: fixed;
+    width: 20px; height: 20px;
+    background: var(--red-rose);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: width .2s, height .2s, background .2s;
+    box-shadow: 0 0 15px var(--red-rose), 0 0 30px var(--red-mid);
+  }
+  #cursor-trail {
+    position: fixed;
+    width: 8px; height: 8px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: all .08s ease;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    background: linear-gradient(to bottom, rgba(26,5,8,0.95), transparent);
+  }
+  nav a {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    transition: all .3s;
+    position: relative;
+    padding: 6px 14px;
+  }
+  nav a::after {
+    content: '🌹';
+    position: absolute;
+    bottom: -8px; left: 50%;
+    transform: translateX(-50%) scale(0);
+    transition: transform .3s;
+    font-size: .8rem;
+  }
+  nav a:hover { color: var(--red-rose); text-shadow: 0 0 20px var(--red-rose); }
+  nav a:hover::after { transform: translateX(-50%) scale(1); }
+  nav a.active { color: var(--red-rose); text-shadow: 0 0 15px var(--red-mid); }
+
+  /* ===== PAGES ===== */
+  .page {
+    min-height: 100vh;
+    display: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .page.active { display: block; }
+
+  /* ===== FLOATING HEARTS CANVAS ===== */
+  #hearts-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ===== PETALS CANVAS ===== */
+  #petals-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ===========================
+     PAGE 1 - الأولى لمنّة
+  =========================== */
+  #page1 {
+    background: radial-gradient(ellipse at 30% 20%, #3d0010 0%, #1a0005 40%, #0a0002 100%);
+  }
+  .p1-bg-roses {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 10% 80%, rgba(192,21,42,0.15) 0%, transparent 40%),
+      radial-gradient(circle at 90% 20%, rgba(139,0,0,0.2) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(232,32,58,0.05) 0%, transparent 60%);
+  }
+  .p1-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 100px 20px 80px;
+    text-align: center;
+  }
+  .name-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(4rem, 12vw, 9rem);
+    color: transparent;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--red-rose) 40%, var(--gold) 70%, #fff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: shimmerName 3s ease-in-out infinite, floatTitle 4s ease-in-out infinite;
+    text-shadow: none;
+    filter: drop-shadow(0 0 30px rgba(232,32,58,0.6));
+    margin-bottom: 10px;
+  }
+  @keyframes shimmerName {
+    0%, 100% { background-position: 0% 50%; filter: drop-shadow(0 0 30px rgba(232,32,58,0.6)); }
+    50% { background-position: 100% 50%; filter: drop-shadow(0 0 60px rgba(212,175,55,0.8)); }
+  }
+  @keyframes floatTitle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .heart-divider {
+    font-size: 2rem;
+    margin: 10px 0;
+    animation: heartbeat 1.2s ease-in-out infinite;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+  }
+  .arabic-poem {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: var(--red-blush);
+    line-height: 2.2;
+    max-width: 700px;
+    margin: 20px auto;
+    font-style: italic;
+    text-shadow: 0 0 20px rgba(255,179,190,0.4);
+    animation: fadeInUp 1.5s ease forwards;
+  }
+  .english-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(.9rem, 2vw, 1.2rem);
+    color: var(--gold-light);
+    opacity: .75;
+    max-width: 600px;
+    line-height: 1.9;
+    margin: 15px auto;
+    font-style: italic;
+    animation: fadeInUp 2s ease forwards;
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Rose decoration */
+  .big-rose {
+    font-size: clamp(4rem, 10vw, 7rem);
+    animation: spinRose 8s linear infinite;
+    display: block;
+    margin: 20px auto;
+    filter: drop-shadow(0 0 20px var(--red-bright));
+  }
+  @keyframes spinRose {
+    0%, 100% { transform: rotate(-5deg) scale(1); filter: drop-shadow(0 0 20px var(--red-bright)); }
+    25% { transform: rotate(5deg) scale(1.08); filter: drop-shadow(0 0 40px var(--gold)); }
+    50% { transform: rotate(-5deg) scale(1); filter: drop-shadow(0 0 20px var(--red-bright)); }
+    75% { transform: rotate(5deg) scale(1.05); }
+  }
+
+  /* ===========================
+     PAGE 2 - قصيدة الحب
+  =========================== */
+  #page2 {
+    background: radial-gradient(ellipse at 70% 30%, #1f000a 0%, #0d0003 50%, #050001 100%);
+  }
+  .p2-content {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    min-height: 100vh;
+    align-items: center;
+  }
+  .p2-left {
+    padding: 120px 40px 80px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  .p2-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 40px 80px;
+  }
+  .heart-3d {
+    font-size: clamp(6rem, 15vw, 12rem);
+    animation: pulse3D 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 40px var(--red-bright)) drop-shadow(0 0 80px var(--red-mid));
+    position: relative;
+    z-index: 2;
+  }
+  @keyframes pulse3D {
+    0%, 100% { transform: scale(1) rotateY(0deg); filter: drop-shadow(0 0 40px var(--red-bright)) drop-shadow(0 0 80px var(--red-mid)); }
+    25% { transform: scale(1.12) rotateY(15deg); filter: drop-shadow(0 0 60px var(--gold)) drop-shadow(0 0 100px var(--red-bright)); }
+    50% { transform: scale(1) rotateY(0deg); }
+    75% { transform: scale(1.08) rotateY(-15deg); filter: drop-shadow(0 0 50px var(--red-rose)); }
+  }
+  .orbit-hearts {
+    position: absolute;
+    width: 300px; height: 300px;
+    animation: orbit 6s linear infinite;
+  }
+  @keyframes orbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .orbit-heart {
+    position: absolute;
+    font-size: 1.5rem;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    animation: counter-orbit 6s linear infinite;
+  }
+  @keyframes counter-orbit {
+    from { transform: translateX(-50%) rotate(0deg); }
+    to { transform: translateX(-50%) rotate(-360deg); }
+  }
+  .section-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    background: linear-gradient(90deg, var(--red-rose), var(--gold), var(--red-rose));
+    background-size: 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientMove 3s ease infinite;
+  }
+  @keyframes gradientMove {
+    0%, 100% { background-position: 0%; }
+    50% { background-position: 100%; }
+  }
+  .love-card {
+    background: linear-gradient(135deg, rgba(139,0,0,0.15), rgba(26,5,8,0.8));
+    border: 1px solid rgba(232,32,58,0.3);
+    border-radius: 20px;
+    padding: 25px 30px;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    transition: all .4s ease;
+    cursor: default;
+  }
+  .love-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: conic-gradient(transparent, rgba(232,32,58,0.1), transparent, rgba(212,175,55,0.1), transparent);
+    animation: rotateBorder 4s linear infinite;
+  }
+  @keyframes rotateBorder {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .love-card:hover {
+    border-color: rgba(212,175,55,0.6);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(139,0,0,0.4);
+  }
+  .love-card p {
+    position: relative;
+    z-index: 1;
+    color: var(--red-blush);
+    font-size: 1.05rem;
+    line-height: 2;
+    font-style: italic;
+  }
+
+  /* ===========================
+     PAGE 3 - رسالة الختام
+  =========================== */
+  #page3 {
+    background: radial-gradient(ellipse at 50% 0%, #2d0010 0%, #100003 50%, #030001 100%);
+  }
+  .p3-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 100px 20px 80px;
+    text-align: center;
+  }
+  .letter-envelope {
+    background: linear-gradient(145deg, rgba(139,0,0,0.2), rgba(26,5,8,0.9));
+    border: 2px solid rgba(212,175,55,0.4);
+    border-radius: 30px;
+    padding: 50px 60px;
+    max-width: 800px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(139,0,0,0.3), inset 0 0 40px rgba(139,0,0,0.1);
+    animation: envelopeGlow 3s ease-in-out infinite;
+  }
+  @keyframes envelopeGlow {
+    0%, 100% { box-shadow: 0 0 60px rgba(139,0,0,0.3), inset 0 0 40px rgba(139,0,0,0.1); }
+    50% { box-shadow: 0 0 100px rgba(212,175,55,0.3), inset 0 0 60px rgba(212,175,55,0.08); }
+  }
+  .letter-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    color: var(--gold);
+    margin-bottom: 30px;
+    text-shadow: 0 0 30px rgba(212,175,55,0.6);
+  }
+  .letter-body {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--red-blush);
+    line-height: 2.5;
+    text-align: right;
+    font-style: italic;
+  }
+  .letter-body .highlight {
+    color: var(--gold);
+    font-size: 1.2em;
+    font-weight: 700;
+  }
+  .letter-body .en {
+    color: rgba(255,179,190,0.7);
+    font-family: 'Playfair Display', serif;
+    font-size: .9em;
+    display: block;
+    text-align: left;
+    font-style: italic;
+    margin-top: 5px;
+  }
+  .signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--red-rose);
+    margin-top: 40px;
+    animation: signaturePulse 2s ease-in-out infinite;
+    text-shadow: 0 0 20px var(--red-mid);
+  }
+  @keyframes signaturePulse {
+    0%, 100% { transform: scale(1); text-shadow: 0 0 20px var(--red-mid); }
+    50% { transform: scale(1.05); text-shadow: 0 0 40px var(--red-rose); }
+  }
+  .rose-row {
+    font-size: 2rem;
+    margin: 20px 0;
+    animation: roseSway 3s ease-in-out infinite;
+    letter-spacing: 8px;
+  }
+  @keyframes roseSway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+
+  /* ===== MUSIC PLAYER ===== */
+  .music-player {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background: linear-gradient(135deg, rgba(26,5,8,0.95), rgba(139,0,0,0.4));
+    border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 60px;
+    padding: 14px 30px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 10px 40px rgba(139,0,0,0.5), 0 0 0 1px rgba(255,64,96,0.1);
+    min-width: 340px;
+    transition: all .4s ease;
+  }
+  .music-player:hover {
+    box-shadow: 0 15px 50px rgba(212,175,55,0.3), 0 0 0 1px rgba(212,175,55,0.3);
+    transform: translateX(-50%) translateY(-3px);
+  }
+  .music-info {
+    flex: 1;
+    text-align: center;
+  }
+  .music-title {
+    font-family: 'Dancing Script', cursive;
+    color: var(--gold);
+    font-size: 1rem;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 180px;
+  }
+  .music-sub {
+    color: var(--red-blush);
+    font-size: .75rem;
+    opacity: .7;
+    font-family: 'Amiri', serif;
+  }
+  .music-btn {
+    background: linear-gradient(135deg, var(--red-mid), var(--red-deep));
+    border: none;
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    color: white;
+    font-size: 1.1rem;
+    cursor: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .3s;
+    box-shadow: 0 4px 15px rgba(139,0,0,0.5);
+    flex-shrink: 0;
+  }
+  .music-btn:hover {
+    background: linear-gradient(135deg, var(--red-rose), var(--red-mid));
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(232,32,58,0.6);
+  }
+  .music-btn.playing {
+    animation: playerPulse 1s ease-in-out infinite;
+  }
+  @keyframes playerPulse {
+    0%, 100% { box-shadow: 0 4px 15px rgba(139,0,0,0.5); }
+    50% { box-shadow: 0 4px 30px rgba(232,32,58,0.8); }
+  }
+  .music-visualizer {
+    display: flex;
+    gap: 3px;
+    align-items: flex-end;
+    height: 20px;
+  }
+  .bar {
+    width: 3px;
+    background: var(--red-rose);
+    border-radius: 2px;
+    animation: barDance 0.8s ease-in-out infinite;
+  }
+  .bar:nth-child(1) { animation-delay: 0s; height: 8px; }
+  .bar:nth-child(2) { animation-delay: 0.1s; height: 14px; }
+  .bar:nth-child(3) { animation-delay: 0.2s; height: 10px; }
+  .bar:nth-child(4) { animation-delay: 0.3s; height: 18px; }
+  .bar:nth-child(5) { animation-delay: 0.4s; height: 12px; }
+  @keyframes barDance {
+    0%, 100% { transform: scaleY(1); opacity: .6; }
+    50% { transform: scaleY(2); opacity: 1; }
+  }
+  .bars-paused .bar { animation-play-state: paused; }
+
+  /* ===== PAGE TRANSITIONS ===== */
+  .page-enter { animation: pageEnter .8s cubic-bezier(0.22,1,0.36,1) forwards; }
+  @keyframes pageEnter {
+    from { opacity: 0; transform: translateY(30px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ===== STARS BG ===== */
+  .stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d) ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50% { opacity: .8; transform: scale(1.3); }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .p2-content { grid-template-columns: 1fr; }
+    .p2-left { padding: 120px 25px 20px; }
+    .p2-right { padding: 20px 25px 60px; }
+    nav { gap: 15px; padding: 15px 20px; }
+    nav a { font-size: 1rem; }
+    .letter-envelope { padding: 30px 25px; }
+    .music-player { min-width: 290px; padding: 12px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars background -->
+<div class="stars" id="stars"></div>
+
+<!-- Canvases -->
+<canvas id="hearts-canvas"></canvas>
+<canvas id="petals-canvas"></canvas>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- Navigation -->
+<nav>
+  <a href="#" onclick="showPage(1)" class="active" id="nav1">🌹 البداية</a>
+  <a href="#" onclick="showPage(2)" id="nav2">❤️ قلبي</a>
+  <a href="#" onclick="showPage(3)" id="nav3">💌 رسالتي</a>
+</nav>
+
+<!-- ======================== PAGE 1 ======================== -->
+<div class="page active" id="page1">
+  <div class="p1-bg-roses"></div>
+  <div class="p1-content">
+    <span class="big-rose">🌹</span>
+    <h1 class="name-title">Menna</h1>
+    <div class="heart-divider">❤️ 🌹 ❤️</div>
+
+    <p class="arabic-poem">
+      يا منّة يا نور عيني وروحي<br>
+      ما في حياتي حاجة تساواكي<br>
+      بحبّك بجنون وبقلب مفتوح<br>
+      وإنتِ كل معنى في دنياكي
+    </p>
+
+    <p class="english-sub">
+      Menna — you are the poem my heart writes every night,<br>
+      the warmth the universe forgot to name until you arrived.
+    </p>
+
+    <div class="heart-divider" style="margin-top:20px; font-size:1.5rem;">
+      🌹 💕 🌹 💕 🌹
+    </div>
+
+    <p class="arabic-poem" style="font-size:1rem; opacity:.8; margin-top:10px;">
+      بموت فيكي يا منّة ... وبحبك بجد
+    </p>
+    <p class="english-sub" style="font-size:.85rem; opacity:.6;">
+      I am completely, endlessly, hopelessly yours.
+    </p>
+  </div>
+</div>
+
+<!-- ======================== PAGE 2 ======================== -->
+<div class="page" id="page2">
+  <div class="p2-content">
+    <div class="p2-left">
+      <h2 class="section-title">❤️ قلبي بيقولك</h2>
+
+      <div class="love-card">
+        <p>🌹 من غيرك يا منّة الدنيا بلا لون، وكل يوم بيفوت من غيرك بيبقى ناقصه حاجة مش عارف أوصفها غير إنها إنتِ.</p>
+        <p style="color:rgba(212,175,55,0.6); font-size:.85rem; margin-top:8px; font-family:'Playfair Display',serif; font-style:italic;">Without you, every color fades. You are what makes the world worth seeing.</p>
+      </div>
+
+      <div class="love-card" style="animation-delay:0.3s">
+        <p>💕 بحبك قد الدنيا كلها وزيادة. مش بس كلام — ده إحساس جوّاي أكبر من إني أعبّر عنه بكلمتين.</p>
+        <p style="color:rgba(212,175,55,0.6); font-size:.85rem; margin-top:8px; font-family:'Playfair Display',serif; font-style:italic;">My love for you is bigger than words — it lives in every breath I take.</p>
+      </div>
+
+      <div class="love-card" style="animation-delay:0.6s">
+        <p>🥀 لما بفكر فيكي وبتفكر فيكي دايماً قلبي بيدق بطريقة تانية. إنتِ مش بس حبيبتي — إنتِ بيتي.</p>
+        <p style="color:rgba(212,175,55,0.6); font-size:.85rem; margin-top:8px; font-family:'Playfair Display',serif; font-style:italic;">You are not just my love — you are the place my soul calls home.</p>
+      </div>
+    </div>
+
+    <div class="p2-right">
+      <div class="orbit-hearts">
+        <span class="orbit-heart" style="transform-origin: 50% 150px; animation: orbit 5s linear infinite, counter-orbit 5s linear infinite;">🌹</span>
+        <span style="position:absolute; top:50%; left:0; transform:translateY(-50%); font-size:1.2rem; animation: orbit 7s linear infinite reverse, counter-orbit 7s linear infinite;">💕</span>
+        <span style="position:absolute; bottom:0; left:50%; transform:translateX(-50%); font-size:1rem; animation: orbit 6s linear infinite 1s, counter-orbit 6s linear infinite 1s;">❤️</span>
+        <span style="position:absolute; top:50%; right:0; transform:translateY(-50%); font-size:1.1rem; animation: orbit 8s linear infinite 2s, counter-orbit 8s linear infinite 2s;">🥀</span>
+      </div>
+      <div class="heart-3d">❤️</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== PAGE 3 ======================== -->
+<div class="page" id="page3">
+  <div class="p3-content">
+    <div class="rose-row">🌹 🌹 🌹 🌹 🌹</div>
+
+    <div class="letter-envelope">
+      <h2 class="letter-title">💌 رسالة من القلب لمنّة</h2>
+
+      <div class="letter-body">
+        <p>يا منّة،</p>
+        <p style="margin-top:15px;">
+          مش قادر أوصف قد إيه بحبك، بس هحاول...
+          <span class="en">Menna, I can't fully describe how deeply I love you, but let me try...</span>
+        </p>
+        <p style="margin-top:15px;">
+          إنتِ <span class="highlight">نور حياتي</span> اللي بيصحيني كل صباح بابتسامة،
+          وإنتِ <span class="highlight">حلمي</span> اللي بينام عليه قلبي كل ليلة.
+          <span class="en">You are my morning light and my sweetest dream all at once.</span>
+        </p>
+        <p style="margin-top:15px;">
+          <span class="highlight">بموت فيكي</span> يا منّة — مش مجرد كلام، ده إحساس حقيقي جوّاي بيكبر كل يوم.
+          <span class="en">I am endlessly, completely, irreversibly yours — and that feeling only grows.</span>
+        </p>
+        <p style="margin-top:15px;">
+          وعايز تعرفي إن <span class="highlight">ما دمت موجودة</span>، أنا أسعد إنسان على الأرض.
+          <span class="en">As long as you exist, I am the luckiest soul alive.</span>
+        </p>
+        <p style="margin-top:15px;">
+          <span class="highlight">بحبك 🌹</span>
+          <span class="en">I love you — with everything I am and everything I hope to be.</span>
+        </p>
+      </div>
+
+      <div class="signature">
+        — لك دايمًا ❤️ Forever yours
+      </div>
+    </div>
+
+    <div class="rose-row" style="margin-top:30px;">🌹 ❤️ 🌹 ❤️ 🌹</div>
+
+    <p style="font-family:'Dancing Script',cursive; color:var(--gold-light); font-size:1.3rem; margin-top:20px; opacity:.7; font-style:italic;">
+      Menna — every heartbeat whispers your name. 💕
+    </p>
+  </div>
+</div>
+
+<!-- Music Player -->
+<div class="music-player" id="musicPlayer">
+  <button class="music-btn" id="playBtn" onclick="togglePlay()">▶</button>
+  <div class="music-info">
+    <span class="music-title" id="musicTitle">🎵 اختار أغنيتك</span>
+    <span class="music-sub" id="musicSub">لمنّة بكل الحب</span>
+  </div>
+  <div class="music-visualizer bars-paused" id="visualizer">
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<!-- Hidden audio element -->
+<audio id="audioPlayer" loop></audio>
+
+<script>
+// ===== STARS =====
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.5 + 0.5;
+  s.style.cssText = `
+    width:${size}px; height:${size}px;
+    top:${Math.random()*100}%; left:${Math.random()*100}%;
+    --d:${Math.random()*4+2}s;
+    animation-delay:${Math.random()*4}s;
+  `;
+  starsEl.appendChild(s);
+}
+
+// ===== CUSTOM CURSOR =====
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursor-trail');
+let cx = 0, cy = 0;
+document.addEventListener('mousemove', e => {
+  cx = e.clientX; cy = e.clientY;
+  cursor.style.left = cx + 'px';
+  cursor.style.top = cy + 'px';
+  setTimeout(() => {
+    trail.style.left = cx + 'px';
+    trail.style.top = cy + 'px';
+  }, 80);
+});
+document.addEventListener('mousedown', () => {
+  cursor.style.width = '30px'; cursor.style.height = '30px';
+  spawnClickHeart(cx, cy);
+});
+document.addEventListener('mouseup', () => {
+  cursor.style.width = '20px'; cursor.style.height = '20px';
+});
+
+function spawnClickHeart(x, y) {
+  const h = document.createElement('div');
+  h.textContent = ['❤️','🌹','💕','💖','🥀'][Math.floor(Math.random()*5)];
+  h.style.cssText = `
+    position:fixed; left:${x}px; top:${y}px; font-size:${Math.random()*16+14}px;
+    pointer-events:none; z-index:9997; transform:translate(-50%,-50%);
+    animation: floatAway 1.4s ease forwards;
+  `;
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 1400);
+}
+
+// CSS for click hearts
+const style = document.createElement('style');
+style.textContent = `
+@keyframes floatAway {
+  from { opacity:1; transform:translate(-50%,-50%) scale(0.5); }
+  to { opacity:0; transform:translate(-50%, -120px) scale(1.5); }
+}`;
+document.head.appendChild(style);
+
+// ===== FLOATING HEARTS CANVAS =====
+const hCanvas = document.getElementById('hearts-canvas');
+const hCtx = hCanvas.getContext('2d');
+let hearts = [];
+
+function resizeCanvas() {
+  hCanvas.width = window.innerWidth;
+  hCanvas.height = window.innerHeight;
+  document.getElementById('petals-canvas').width = window.innerWidth;
+  document.getElementById('petals-canvas').height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function createHeart() {
+  return {
+    x: Math.random() * window.innerWidth,
+    y: window.innerHeight + 20,
+    size: Math.random() * 18 + 8,
+    speed: Math.random() * 1.2 + 0.4,
+    opacity: Math.random() * 0.5 + 0.15,
+    swing: Math.random() * 40 - 20,
+    swingSpeed: Math.random() * 0.02 + 0.005,
+    angle: 0,
+    char: ['❤','♥','🌹'][Math.floor(Math.random()*3)]
+  };
+}
+
+for (let i = 0; i < 25; i++) {
+  const h = createHeart();
+  h.y = Math.random() * window.innerHeight;
+  hearts.push(h);
+}
+
+function animateHearts() {
+  hCtx.clearRect(0, 0, hCanvas.width, hCanvas.height);
+  hearts.forEach((h, i) => {
+    h.y -= h.speed;
+    h.angle += h.swingSpeed;
+    h.x += Math.sin(h.angle) * 0.8;
+    hCtx.globalAlpha = h.opacity;
+    hCtx.font = `${h.size}px serif`;
+    hCtx.fillStyle = `hsl(${350 + Math.random()*20}, 80%, 60%)`;
+    hCtx.fillText(h.char === '🌹' ? '♥' : h.char, h.x, h.y);
+    if (h.y < -30) {
+      hearts[i] = createHeart();
+    }
+  });
+  hCtx.globalAlpha = 1;
+  requestAnimationFrame(animateHearts);
+}
+animateHearts();
+
+// ===== PETALS CANVAS =====
+const pCanvas = document.getElementById('petals-canvas');
+const pCtx = pCanvas.getContext('2d');
+let petals = [];
+
+function createPetal() {
+  return {
+    x: Math.random() * window.innerWidth,
+    y: -20,
+    size: Math.random() * 12 + 5,
+    speed: Math.random() * 1.5 + 0.5,
+    rotation: Math.random() * Math.PI * 2,
+    rotSpeed: (Math.random() - 0.5) * 0.04,
+    opacity: Math.random() * 0.4 + 0.1,
+    drift: (Math.random() - 0.5) * 1,
+    color: `hsl(${340 + Math.random()*30}, ${70 + Math.random()*20}%, ${50 + Math.random()*20}%)`
+  };
+}
+
+for (let i = 0; i < 20; i++) {
+  const p = createPetal();
+  p.y = Math.random() * window.innerHeight;
+  petals.push(p);
+}
+
+function drawPetal(ctx, x, y, size, rot, color, opacity) {
+  ctx.save();
+  ctx.globalAlpha = opacity;
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  ctx.beginPath();
+  ctx.moveTo(0, -size);
+  ctx.bezierCurveTo(size/2, -size/2, size/2, size/2, 0, size);
+  ctx.bezierCurveTo(-size/2, size/2, -size/2, -size/2, 0, -size);
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.restore();
+}
+
+function animatePetals() {
+  pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+  petals.forEach((p, i) => {
+    p.y += p.speed;
+    p.x += p.drift + Math.sin(p.y * 0.01) * 0.5;
+    p.rotation += p.rotSpeed;
+    drawPetal(pCtx, p.x, p.y, p.size, p.rotation, p.color, p.opacity);
+    if (p.y > window.innerHeight + 20) {
+      petals[i] = createPetal();
+    }
+  });
+  requestAnimationFrame(animatePetals);
+}
+animatePetals();
+
+// ===== MUSIC =====
+const songs = {
+  1: { file: 'song1.mp3', title: '🎵 أول مره تحب يا قلبي', sub: 'لمنّة مع الحب' },
+  2: { file: 'song2.mp3', title: '🎵 أسبقني يا قلبي ', sub: 'قلبي بيعزف لك' },
+  3: { file: 'song3.mp3', title: '🎵 رسالة غرام', sub: 'رسالة موسيقية' },
+};
+
+const audio = document.getElementById('audioPlayer');
+const playBtn = document.getElementById('playBtn');
+const visualizer = document.getElementById('visualizer');
+let currentPage = 1;
+let isPlaying = false;
+
+function loadSong(page) {
+  const song = songs[page];
+  document.getElementById('musicTitle').textContent = song.title;
+  document.getElementById('musicSub').textContent = song.sub;
+  audio.src = song.file;
+  if (isPlaying) {
+    audio.play().catch(() => {});
+  }
+}
+
+function togglePlay() {
+  if (audio.paused) {
+    audio.play().then(() => {
+      isPlaying = true;
+      playBtn.textContent = '⏸';
+      playBtn.classList.add('playing');
+      visualizer.classList.remove('bars-paused');
+    }).catch(() => {
+      // File not found yet - show placeholder
+      document.getElementById('musicSub').textContent = '📁 أضف ملف الأغنية في مجلد songs/';
+    });
+  } else {
+    audio.pause();
+    isPlaying = false;
+    playBtn.textContent = '▶';
+    playBtn.classList.remove('playing');
+    visualizer.classList.add('bars-paused');
+  }
+}
+
+// ===== PAGE SWITCHING =====
+function showPage(num) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  const page = document.getElementById('page' + num);
+  page.classList.add('active');
+  page.classList.remove('page-enter');
+  void page.offsetWidth;
+  page.classList.add('page-enter');
+  document.getElementById('nav' + num).classList.add('active');
+  currentPage = num;
+  loadSong(num);
+
+  // Spawn celebration hearts on page switch
+  for (let i = 0; i < 15; i++) {
+    setTimeout(() => {
+      spawnClickHeart(
+        Math.random() * window.innerWidth,
+        Math.random() * window.innerHeight
+      );
+    }, i * 60);
+  }
+  return false;
+}
+
+// Initial load
+loadSong(1);
+
+// Auto-spawn hearts periodically
+setInterval(() => {
+  spawnClickHeart(
+    Math.random() * window.innerWidth,
+    Math.random() * (window.innerHeight * 0.7) + 50
+  );
+}, 2500);
+</script>
+</body>
+</html>
